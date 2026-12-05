@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bright Future Academy | Excellence in Education</title>
+<meta name="description" content="Bright Future Academy provides quality education, nurturing talent and building tomorrow's leaders.">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary: #1769aa;
+    --dark: #16324f;
+    --light: #f4f9ff;
+    --gold: #f5b942;
+    --text: #526477;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--dark);
+    background: white;
+    line-height: 1.6;
+}
+
+header {
+    background: white;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 15px #00000010;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.logo span { color: var(--gold); }
+
+nav {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+nav a:hover { color: var(--primary); }
+
+.menu-btn {
+    display: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 80px 8%;
+    background: linear-gradient(90deg, #102c4edb, #102c4e40),
+    url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1800&q=85') center/cover;
+    color: white;
+}
+
+.hero-content { max-width: 650px; }
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    background: var(--gold);
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover { background: white; }
+
+section { padding: 75px 8%; }
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.section-title p { color: var(--text); }
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.about img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.about h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.about p { color: var(--text); margin-bottom: 20px; }
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    background: var(--light);
+    text-align: center;
+}
+
+.stat h2 {
+    color: var(--primary);
+    font-size: 35px;
+}
+
+.stat p { color: var(--text); }
+
+.programs {
+    background: #fff;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #00000012;
+    transition: .3s;
+}
+
+.card:hover { transform: translateY(-7px); }
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-content { padding: 22px; }
+
+.card-content h3 { margin-bottom: 10px; }
+
+.card-content p { color: var(--text); }
+
+.gallery {
+    background: var(--light);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.gallery-grid img:hover { transform: scale(1.03); }
+
+.admission {
+    background: linear-gradient(120deg, #1769aa, #16324f);
+    color: white;
+    text-align: center;
+}
+
+.admission p {
+    margin: 15px auto 25px;
+    max-width: 600px;
+}
+
+.teachers .card img { height: 270px; }
+
+.contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.contact p {
+    margin: 15px 0;
+    color: var(--text);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+input, textarea, select {
+    padding: 14px;
+    border: 1px solid #dce4ed;
+    border-radius: 6px;
+    font: inherit;
+    width: 100%;
+}
+
+textarea { min-height: 120px; resize: vertical; }
+
+footer {
+    background: #102b46;
+    color: white;
+    text-align: center;
+    padding: 35px 8%;
+}
+
+footer p { margin: 8px; color: #c4d3e2; }
+
+@media(max-width: 850px) {
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+        box-shadow: 0 5px 10px #0002;
+    }
+
+    nav.active { display: flex; }
+    .menu-btn { display: block; }
+    .about, .contact { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 550px) {
+    section { padding: 55px 6%; }
+    .cards, .gallery-grid { grid-template-columns: 1fr; }
+    .hero { min-height: 500px; padding: 50px 6%; }
+    .hero h1 { font-size: 42px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">BRIGHT <span>FUTURE</span></div>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#academics">Academics</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#admissions">Admissions</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>Building Bright Futures Through Education</h1>
+        <p>Welcome to Bright Future Academy, where knowledge, creativity, discipline and excellence come together to shape tomorrow's leaders.</p>
+        <a href="#admissions" class="btn">Apply for Admission</a>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="about">
+        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=80" alt="Students learning in classroom">
+
+        <div>
+            <h2>Welcome to Bright Future Academy</h2>
+            <p>We are committed to providing quality education in a safe, friendly and supportive learning environment.</p>
+            <p>Our school encourages academic excellence, creativity, leadership, teamwork and good character.</p>
+            <p>We believe every learner has unique potential and deserves an opportunity to succeed.</p>
+            <a href="#contact" class="btn">Learn More</a>
+        </div>
+    </div>
+</section>
+
+<!-- STATISTICS -->
+<section class="stats">
+    <div class="stat"><h2>500+</h2><p>Happy Students</p></div>
+    <div class="stat"><h2>35+</h2><p>Qualified Teachers</p></div>
+    <div class="stat"><h2>15+</h2><p>Years of Excellence</p></div>
+    <div class="stat"><h2>98%</h2><p>Commitment to Success</p></div>
+</section>
+
+<!-- ACADEMICS -->
+<section class="programs" id="academics">
+    <div class="section-title">
+        <h2>Our Academic Programs</h2>
+        <p>Discover learning opportunities designed to develop every student.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=80" alt="Young learners">
+            <div class="card-content">
+                <h3>Early Childhood</h3>
+                <p>Building strong foundations through play, discovery and creativity.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" alt="Primary school students">
+            <div class="card-content">
+                <h3>Primary Education</h3>
+                <p>Developing literacy, numeracy, critical thinking and confidence.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=800&q=80" alt="Students studying">
+            <div class="card-content">
+                <h3>Secondary Education</h3>
+                <p>Preparing learners for higher education and future careers.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section>
+    <div class="section-title">
+        <h2>Why Choose Our School?</h2>
+        <p>More than education. We build character and confidence.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card-content">
+            <h3>🎓 Quality Education</h3>
+            <p>Dedicated teaching and learner-focused academic programs.</p>
+        </div>
+        <div class="card-content">
+            <h3>👩‍🏫 Experienced Teachers</h3>
+            <p>Passionate educators who support every learner.</p>
+        </div>
+        <div class="card-content">
+            <h3>⚽ Sports & Activities</h3>
+            <p>Opportunities to discover talents and develop teamwork.</p>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+    <div class="section-title">
+        <h2>School Life Gallery</h2>
+        <p>A glimpse into our learning environment and activities.</p>
+    </div>
+
+    <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=700&q=80" alt="Students studying">
+        <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=700&q=80" alt="Teacher in classroom">
+        <img src="https://images.unsplash.com/photo-1529390003868-0c3c0d4b1e8b?auto=format&fit=crop&w=700&q=80" alt="School activities">
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=700&q=80" alt="Students together">
+        <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=700&q=80" alt="Sports activities">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=80" alt="Classroom learning">
+    </div>
+</section>
+
+<!-- ADMISSIONS -->
+<section class="admission" id="admissions">
+    <h2>Admissions Are Open!</h2>
+    <p>Give your child the opportunity to learn, grow and achieve greatness. Join the Bright Future Academy family today.</p>
+    <a href="#contact" class="btn">Enquire Now</a>
+</section>
+
+<!-- TEACHERS -->
+<section class="teachers">
+    <div class="section-title">
+        <h2>Meet Our Educators</h2>
+        <p>Dedicated professionals committed to student success.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=700&q=80" alt="Female educator">
+            <div class="card-content">
+                <h3>Head Teacher</h3>
+                <p>School Leadership</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=80" alt="Male educator">
+            <div class="card-content">
+                <h3>Senior Teacher</h3>
+                <p>Academic Department</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=700&q=80" alt="Educators working together">
+            <div class="card-content">
+                <h3>Teaching Team</h3>
+                <p>Student Development</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="section-title">
+        <h2>Get In Touch</h2>
+        <p>We would love to hear from you.</p>
+    </div>
+
+    <div class="contact">
+        <div>
+            <h2>Contact Information</h2>
+            <p>📍 Location: Your School Location, Kenya</p>
+            <p>📞 Phone: +254 700 000 000</p>
+            <p>✉️ Email: info@brightfutureacademy.co.ke</p>
+            <p>🕒 Monday - Friday: 8:00 AM - 5:00 PM</p>
+            <p>For admissions, school visits and general enquiries, contact our administration office.</p>
+        </div>
+
+        <form onsubmit="sendMessage(event)">
+            <input type="text" id="name" placeholder="Your Full Name" required>
+            <input type="email" id="email" placeholder="Your Email Address" required>
+            <input type="tel" id="phone" placeholder="Your Phone Number">
+            <select id="subject" required>
+                <option value="">Select Enquiry Type</option>
+                <option>Admissions</option>
+                <option>Academics</option>
+                <option>School Fees</option>
+                <option>General Enquiry</option>
+            </select>
+            <textarea id="message" placeholder="Write your message..." required></textarea>
+            <button type="submit" class="btn">Send Enquiry</button>
+        </form>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>BRIGHT FUTURE ACADEMY</h2>
+    <p>Inspiring Minds. Building Futures.</p>
+    <p>© <span id="year"></span> Bright Future Academy. All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("active");
+}
+
+document.querySelectorAll("#navbar a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navbar").classList.remove("active");
+    });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function sendMessage(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const phone = document.getElementById("phone").value;
+    const subject = document.getElementById("subject").value;
+    const message = document.getElementById("message").value;
+
+    const whatsappNumber = "254700000000";
+
+    const text = `Hello Bright Future Academy!
+Name: ${name}
+Email: ${email}
+Phone: ${phone}
+Enquiry: ${subject}
+Message: ${message}`;
+
+    window.open(
+        `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`,
+        "_blank"
+    );
+}
+</script>
+
+</body>
+</html>
